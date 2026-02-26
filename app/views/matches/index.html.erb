@@ -1,0 +1,52 @@
+<h1>Matches</h1>
+<%= render "shared/nav" %>
+
+<% if @match.errors.any? %>
+  <div style="padding:10px; border:1px solid #f00; margin-bottom:12px;">
+    <strong><%= @match.errors.full_messages.to_sentence %></strong>
+  </div>
+<% end %>
+
+<% if @players.size < 2 %>
+  <p>Add at least 2 players to record matches.</p>
+<% else %>
+  <%= form_with model: @match, url: matches_path, local: true do |f| %>
+    <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
+      <div>
+        <%= f.label :winner_id, "Winner" %><br />
+        <%= f.select :winner_id, options_from_collection_for_select(@players, :id, :name), {}, required: true %>
+      </div>
+
+      <div>
+        <%= f.label :loser_id, "Loser" %><br />
+        <%= f.select :loser_id, options_from_collection_for_select(@players, :id, :name), {}, required: true %>
+      </div>
+
+      <div style="margin-top:18px;">
+        <%= f.submit "Record Match" %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<h2>Recent Matches</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Winner</th>
+      <th>Loser</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @recent_matches.each do |m| %>
+      <tr>
+        <td><%= m.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+        <td><%= m.winner.name %></td>
+        <td><%= m.loser.name %></td>
+        <td><%= button_to "Delete", match_path(m), method: :delete, data: { turbo_confirm: "Delete this match?" } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,48 @@
+<h1>Players</h1>
+<%= render "shared/nav" %>
+
+<% if @player.errors.any? %>
+  <div style="padding:10px; border:1px solid #f00; margin-bottom:12px;">
+    <strong><%= @player.errors.full_messages.to_sentence %></strong>
+  </div>
+<% end %>
+
+<%= form_with model: @player, url: players_path, local: true do |f| %>
+  <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px;">
+    <%= f.label :name, "Name" %>
+    <%= f.text_field :name, required: true, placeholder: "e.g., Armaan" %>
+    <%= f.submit "Add Player" %>
+  </div>
+<% end %>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Wins</th>
+      <th>Losses</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @players.each do |p| %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.wins_count %></td>
+        <td><%= p.losses_count %></td>
+        <td>
+  <%= button_to "Remove", player_path(p), method: :delete, data: { turbo_confirm: "Remove #{p.name}?" } %>
+
+  <% if @force_delete_player_id.to_s == p.id.to_s %>
+    <div style="margin-top:8px;">
+      <%= button_to "Force delete (also deletes matches)",
+          force_destroy_player_path(p),
+          method: :delete,
+          data: { turbo_confirm: "This will delete #{p.name} and ALL related matches. Continue?" } %>
+    </div>
+  <% end %>
+</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

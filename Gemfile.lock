@@ -266,7 +266,7 @@ DEPENDENCIES
   web-console
 
 RUBY VERSION
-   ruby 3.1.2p20
+   ruby 3.4.5p51
 
 BUNDLED WITH
    2.5.3

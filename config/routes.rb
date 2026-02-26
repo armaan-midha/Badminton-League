@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root "leaderboard#index"
 
-  # Defines the root path route ("/")
-  # root "articles#index"
+  resources :players, only: %i[index create destroy] do
+    member do
+      delete :force_destroy
+    end
+  end
+
+  resources :matches, only: %i[index create destroy]
 end
